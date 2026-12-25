@@ -1,49 +1,26 @@
-name: Build Android APK
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-
-      - name: Initialize Capacitor Android Project
-        run: |
-          mkdir www
-          cp index.html www/
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Hidden Move Arena" "com.izzverg.hiddenmovearena" --web-dir www
-          npx cap add android
-
-      - name: Configure Landscape Orientation
-        run: |
-          sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
-
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Hidden-Move-Arena-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hidden Move Arena</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0e14;
+      color: #e2e8f0;
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div>Загрузка Hidden Move Arena...</div>
+  <script>
+    window.location.replace('https://perchance.org' + '/ywu7xcl5f7#seed=746935303');
+  </script>
+</body>
+</html>
